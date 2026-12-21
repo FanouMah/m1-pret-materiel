@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 16h30 - 17h | 1 | remplissage de la page liste.html; verification de la page sur navigateur et validation de https://validatehtml.com/; reponse de la question 1; complétion du journal |  |  |
 | 19h - 19h10 | 2 | remplissage de formulaire.html; teste de validarion sur navigateur |  |  |
 | 20h34 - 21h20 | 3 | Ajout des liens bootstrap; modification des pages liste et formulaire selon le cahier de charge; complétion du journal |  |  |
-|  | 4 |  |  |  |
+| 21h25 - 21H43 | 4 | Capture d'ecran de la page liste en mode responsive; reponse que la question pour partie 4 |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -52,7 +52,7 @@ Séparer `thead` et `tbody` distingue sémantiquement les en-têtes des données
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Elle se remplie a 768px de largeur. c'est la classe navbar-expand-md qui le commande.
 
 ---
 
