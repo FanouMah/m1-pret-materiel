@@ -48,7 +48,7 @@ Séparer `thead` et `tbody` distingue sémantiquement les en-têtes des données
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert d'identité unique d'un élément dans toute la page. `name` et surtout utiliser à nommer la donnée envoyée par le formulaire. C'est `name` qui servira dans séance 2. 
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
