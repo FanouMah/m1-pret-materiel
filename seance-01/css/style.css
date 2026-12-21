@@ -1,14 +1,83 @@
+/* ==========================================================================
+   Couleurs de la charte : primary = #222E76 (bleu), success = #76B729 (vert)
+   Remplace les couleurs de Bootstrap 5.3.3 (primary #0d6efd, success #198754).
+
+   Ce fichier est chargé APRÈS bootstrap.min.css : à spécificité égale,
+   la dernière règle lue l'emporte.
+
+   Les nuances sont calculées avec les mêmes formules que les sources Sass
+   de Bootstrap :
+   - text-emphasis = 60 % de noir ; bg-subtle = 80 % de blanc ; border-subtle = 60 % de blanc ;
+   - survol des liens = 20 % de noir ; bordure du champ actif (focus) = 50 % de blanc ;
+   - couleur du texte des boutons et pastilles = blanc ou noir, selon le meilleur
+     contraste (ratio minimal 4,5:1).
+     Blanc sur #76B729 : ratio de 2,45 seulement. Bootstrap choisit alors du noir
+     (ratio de 8,58), comme pour « warning ».
+   ========================================================================== */
+
+/* --- 1. Variables globales (thème clair) ------------------------------- */
 :root,
 [data-bs-theme=light] {
   --bs-primary: #222e76;
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-primary-text-emphasis: #0e122f;
+  --bs-primary-bg-subtle: #d3d5e4;
+  --bs-primary-border-subtle: #a7abc8;
+
   --bs-success: #76b729;
+  --bs-success-rgb: 118, 183, 41;
+  --bs-success-text-emphasis: #2f4910;
+  --bs-success-bg-subtle: #e4f1d4;
+  --bs-success-border-subtle: #c8e2a9;
+
+  /* Les liens utilisent la couleur primary */
+  --bs-link-color: #222e76;
+  --bs-link-color-rgb: 34, 46, 118;
+  --bs-link-hover-color: #1b255e;
+  --bs-link-hover-color-rgb: 27, 37, 94;
+
+  /* Halo de focus (clavier) */
+  --bs-focus-ring-color: rgba(34, 46, 118, 0.25);
+
+  /* Validation des formulaires */
+  --bs-form-valid-color: #76b729;
+  --bs-form-valid-border-color: #76b729;
 }
 
+/* --- 2. Variables globales (thème sombre) ------------------------------ */
+[data-bs-theme=dark] {
+  --bs-primary-text-emphasis: #7a82ad;
+  --bs-primary-bg-subtle: #070918;
+  --bs-primary-border-subtle: #141c47;
+
+  --bs-success-text-emphasis: #add47f;
+  --bs-success-bg-subtle: #182508;
+  --bs-success-border-subtle: #476e19;
+
+  --bs-link-color: #7a82ad;
+  --bs-link-color-rgb: 122, 130, 173;
+  --bs-link-hover-color: #959bbd;
+  --bs-link-hover-color-rgb: 149, 155, 189;
+
+  --bs-form-valid-color: #add47f;
+  --bs-form-valid-border-color: #add47f;
+}
+
+/* --- 3. Boutons -------------------------------------------------------- */
 .btn-primary {
   --bs-btn-color: #fff;
   --bs-btn-bg: #222e76;
   --bs-btn-border-color: #222e76;
   --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #1d2764;
+  --bs-btn-hover-border-color: #1b255e;
+  --bs-btn-focus-shadow-rgb: 67, 77, 139;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #1b255e;
+  --bs-btn-active-border-color: #1a2359;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #222e76;
+  --bs-btn-disabled-border-color: #222e76;
 }
 
 .btn-success {
@@ -16,16 +85,171 @@
   --bs-btn-bg: #76b729;
   --bs-btn-border-color: #76b729;
   --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #8bc249;
+  --bs-btn-hover-border-color: #84be3e;
+  --bs-btn-focus-shadow-rgb: 100, 156, 35;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #91c554;
+  --bs-btn-active-border-color: #84be3e;
+  --bs-btn-disabled-color: #000;
+  --bs-btn-disabled-bg: #76b729;
+  --bs-btn-disabled-border-color: #76b729;
 }
 
 .btn-outline-primary {
   --bs-btn-color: #222e76;
   --bs-btn-border-color: #222e76;
   --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #222e76;
+  --bs-btn-hover-border-color: #222e76;
+  --bs-btn-focus-shadow-rgb: 34, 46, 118;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #222e76;
+  --bs-btn-active-border-color: #222e76;
+  --bs-btn-disabled-color: #222e76;
+  --bs-btn-disabled-border-color: #222e76;
 }
 
 .btn-outline-success {
   --bs-btn-color: #76b729;
   --bs-btn-border-color: #76b729;
   --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #76b729;
+  --bs-btn-hover-border-color: #76b729;
+  --bs-btn-focus-shadow-rgb: 118, 183, 41;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #76b729;
+  --bs-btn-active-border-color: #76b729;
+  --bs-btn-disabled-color: #76b729;
+  --bs-btn-disabled-border-color: #76b729;
+}
+
+/* --- 5. Liens colorés : couleur au survol écrite en dur dans Bootstrap - */
+.link-primary:focus,
+.link-primary:hover {
+  color: RGBA(27, 37, 94, var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: RGBA(27, 37, 94, var(--bs-link-underline-opacity, 1)) !important;
+}
+
+.link-success:focus,
+.link-success:hover {
+  color: RGBA(94, 146, 33, var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: RGBA(94, 146, 33, var(--bs-link-underline-opacity, 1)) !important;
+}
+
+/* --- 6. Tableaux colorés ----------------------------------------------- */
+.table-primary {
+  --bs-table-color: #000;
+  --bs-table-bg: #d3d5e4;
+  --bs-table-border-color: #a9abb6;
+  --bs-table-striped-bg: #c8cbd8;
+  --bs-table-striped-color: #000;
+  --bs-table-active-bg: #bec0cd;
+  --bs-table-active-color: #000;
+  --bs-table-hover-bg: #c3c5d3;
+  --bs-table-hover-color: #000;
+}
+
+.table-success {
+  --bs-table-color: #000;
+  --bs-table-bg: #e4f1d4;
+  --bs-table-border-color: #b6c0aa;
+  --bs-table-striped-bg: #d8e5ca;
+  --bs-table-striped-color: #000;
+  --bs-table-active-bg: #cdd9bf;
+  --bs-table-active-color: #000;
+  --bs-table-hover-bg: #d3dfc4;
+  --bs-table-hover-color: #000;
+}
+
+/* --- 7. Formulaires : focus, cases cochées, curseur ---------------------- */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #9197bb;
+  box-shadow: 0 0 0 .25rem rgba(34, 46, 118, .25);
+}
+
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate {
+  background-color: #222e76;
+  border-color: #222e76;
+}
+
+.form-switch .form-check-input:focus {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%239197bb'/%3e%3c/svg%3e");
+}
+
+.form-range::-webkit-slider-thumb { background-color: #222e76; }
+.form-range::-moz-range-thumb { background-color: #222e76; }
+.form-range::-webkit-slider-thumb:active { background-color: #bdc0d6; }
+.form-range::-moz-range-thumb:active { background-color: #bdc0d6; }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(34, 46, 118, .25); }
+.form-range:focus::-moz-range-thumb { box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(34, 46, 118, .25); }
+
+/* Icône « valide » (coche verte) : la couleur est écrite dans l'image SVG */
+.form-control.is-valid,
+.was-validated .form-control:valid {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2376b729' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.form-select.is-valid:not([multiple]):not([size]),
+.form-select.is-valid:not([multiple])[size="1"],
+.was-validated .form-select:valid:not([multiple]):not([size]),
+.was-validated .form-select:valid:not([multiple])[size="1"] {
+  --bs-form-select-bg-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2376b729' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.form-control.is-valid:focus,
+.was-validated .form-control:valid:focus,
+.form-select.is-valid:focus,
+.was-validated .form-select:valid:focus,
+.form-check-input.is-valid:focus,
+.was-validated .form-check-input:valid:focus {
+  box-shadow: 0 0 0 .25rem rgba(118, 183, 41, .25);
+}
+
+/* --- 8. Navigation, menus déroulants, pagination, listes, barre de progression --- */
+.nav-link:focus-visible {
+  box-shadow: 0 0 0 .25rem rgba(34, 46, 118, .25);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #222e76;
+}
+
+.dropdown-menu,
+.dropdown-menu-dark {
+  --bs-dropdown-link-active-bg: #222e76;
+}
+
+.pagination {
+  --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(34, 46, 118, .25);
+  --bs-pagination-active-bg: #222e76;
+  --bs-pagination-active-border-color: #222e76;
+}
+
+.list-group {
+  --bs-list-group-active-bg: #222e76;
+  --bs-list-group-active-border-color: #222e76;
+}
+
+.progress,
+.progress-stacked {
+  --bs-progress-bar-bg: #222e76;
+}
+
+.btn-close {
+  --bs-btn-close-focus-shadow: 0 0 0 .25rem rgba(34, 46, 118, .25);
+}
+
+/* --- 9. Accordéon ------------------------------------------------------ */
+.accordion {
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(34, 46, 118, .25);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230e122f' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+[data-bs-theme=dark] .accordion-button::after {
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237a82ad'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%237a82ad'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
 }
