@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002439 |
 | **Nom et prénom** | MAHAFALIARIMBOLA Fanomezantsoa |
 | **Date** | 21/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3h07 |
 | **Dépôt public** | https://github.com/FanouMah/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | complétion final journal |
 
 ---
 
@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 19h - 19h10 | 2 | remplissage de formulaire.html; teste de validarion sur navigateur |  |  |
 | 20h34 - 21h20 | 3 | Ajout des liens bootstrap; modification des pages liste et formulaire selon le cahier de charge; complétion du journal |  |  |
 | 21h25 - 21H43 | 4 | Capture d'ecran de la page liste en mode responsive; reponse que la question pour partie 4 |  |  |
-| 22h10 - 22-39 | 5 | creation de la page detail.html |  |  |
+| 22h10 - 22h39 | 5 | creation de la page detail.html |  |  |
 | 23h30 - 23h54 | 6 | redifinition des couleur primary et success selon le chart ITU | recherche des couleurs dans la documentation | faire analyser directement le fichier bootstrap.min.css par l'IA |
 
 ### Questions posées par le TP
@@ -116,63 +116,60 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
-- **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
-
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-| :---- | :---- | :---- |
-| Nombre de classes sur la page liste |  |  |
-| Lisibilité du HTML |  |  |
-| Rapidité pour obtenir un premier résultat |  |  |
-| Liberté de personnalisation |  |  |
+- **Défi choisi** : B  
+- **Démarche suivie** : Recherche des classe qui utilise les couleurs dans la documentaion; réecriture dans style.css des classe cibles; faire analyser le fichier css de bootstrap pour reecrit toutes les classe qui utilise les couleurs primary et success.
+- **Résultat** (captures dans `journal/seance-01/captures/`) :  `journal\seance-01\captures\defie-niveau-3.png`
+- **Limites constatées** : Dificile de trouver toutes les classes de couleur de toutes les éléments dans la documentation. encore moins dans le fichier css de bootstrap avec des milliers de lignes de code.
 
 ---
 
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Quatre balises sémantiques de structure et leur rôle**
+> Réponse : `header` pour mettre les éléments d'en-tête, `nav` pour les liens de navigation, `main` pour le contenu principal de la page, `footer` pour les éléments à mettre en bas de page.
 
 **2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+> Réponse : pour que le label soit lié au champ. 
 
 **3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+> Réponse : à 500px, deux éléments sont afficher côte a côte. à 900px, deux éléments sont afficher de haut en bas.
 
 **4\. Différence entre `container` et `container-fluid`**
+> Réponse : `container` a des marges à gauche et à droite. `container-fluid` prend toutes la largeur de la page.
 
 **5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+> Réponse : celui qui est déclarer en dèrnier est appliquer sauf si le style est declarer `!important` dans le fichier.
 
 **6\. Intérêt et coût d'un framework CSS**
+> Réponse : un framework css permet de plus facilement declarer un style grace a ces nombreux classe deja pré-configurer.
 
 ---
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** : balises sémantiques
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
-- [ ] Sources placées dans `seance-01/`, commits poussés  
-- [ ] Tag `seance-01` créé et poussé
+- [x] Pages validées sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-01/` du dépôt public  
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [x] Sources placées dans `seance-01/`, commits poussés  
+- [x] Tag `seance-01` créé et poussé
