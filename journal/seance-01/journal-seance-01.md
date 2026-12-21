@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 19h - 19h10 | 2 | remplissage de formulaire.html; teste de validarion sur navigateur |  |  |
 | 20h34 - 21h20 | 3 | Ajout des liens bootstrap; modification des pages liste et formulaire selon le cahier de charge; complétion du journal |  |  |
 | 21h25 - 21H43 | 4 | Capture d'ecran de la page liste en mode responsive; reponse que la question pour partie 4 |  |  |
-|  | 5 |  |  |  |
+| 22h10 - 22-39 | 5 | creation de la page detail.html |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
