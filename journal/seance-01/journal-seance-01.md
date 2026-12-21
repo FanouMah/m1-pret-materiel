@@ -32,9 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
-|  | 3 |  |  |  |
+| 16h30 - 17h | 1 | remplissage de la page liste.html; verification de la page sur navigateur et validation de https://validatehtml.com/; reponse de la question 1; complétion du journal |  |  |
+| 19h - 19h10 | 2 | remplissage de formulaire.html; teste de validarion sur navigateur |  |  |
+| 20h34 - 21h20 | 3 | Ajout des liens bootstrap; modification des pages liste et formulaire selon le cahier de charge; complétion du journal |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -72,13 +72,24 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 15min, résultat similaire mais sans les strucuration a l'aide des div.
+- **Prompt envoyé** : « a partir du tableau de cahier de charge suivant, indique les balise et class bootstrap a utilisé, ou le mettre et pourquoi dans les pages html. On est sous la version de 5.3.3 de bootstrap » (suivi du tableau des 7 éléments : navigation, mise en page, tableau, actions, formulaire, bouton principal, pied de page)
+- **Réponse retenue** (résumé) :
+  - navigation : `navbar navbar-expand-md bg-body-tertiary`, `navbar-brand` (lien vers l'accueil) + 2 liens, `navbar-toggler` + `collapse navbar-collapse` (JS `bootstrap.bundle` chargé), `navbar-nav` / `nav-item` / `nav-link` ;
+  - mise en page : `container my-4` sur `<main>` ;
+  - tableau : `table table-striped table-hover` dans un `div.table-responsive`, état en `badge text-bg-success / warning / danger` ;
+  - actions : bouton « Voir » en `btn btn-sm btn-outline-primary` ;
+  - formulaire : `mb-3` par champ, `form-label`, `form-control`, `form-select`, dates en `row` + `col-md-6` ;
+  - bouton principal : `btn btn-primary` ;
+  - pied de page : `text-center text-body-secondary border-top py-3`, et `<p class="mb-0">`.
+- **Réponse rejetée ou modifiée**, avec la raison :
+  - **Lien de la page courante** : la proposition initiale (`active` + `aria-current="page"` écrits en dur sur un lien) a été rejetée. Elle oblige à changer le HTML sur chaque page, et un en-tête identique doit marquer le bon lien tout seul. Remplacée par un petit script, suggéré ensuite par l'IA : il compare le `href` de chaque `nav-link` au nom du fichier de la page et ajoute `active` et `aria-current="page"`.
+  - **Pied de page** : `mt-5` (proposition initiale) a été rejeté. Le pied de page doit rester en bas de la fenêtre même quand la page est courte. Remplacé par `d-flex flex-column min-vh-100` sur `<body>` et `mt-auto` sur `<footer>`.
+  - **Taille du texte du pied de page** : Ajout de la classe `small`sur `<footer>` pour rendre le texte plus petit.
+  - **`textarea`** : Ajout du style `form-control` après consultation de la documentation Bootstrap qui n'était pas suggérer par l'IA.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Comparaison avec la documentation Bootstrap 5.3 des Navbar, Tables, Badge, Forms... et teste des pages en mode responsive du navigateur.
+- **Apprentissage** (une phrase, avec vos mots) : Bootstrap possède des structruration propre a lui pour la gestion des div.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
