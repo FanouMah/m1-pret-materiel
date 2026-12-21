@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 20h34 - 21h20 | 3 | Ajout des liens bootstrap; modification des pages liste et formulaire selon le cahier de charge; complétion du journal |  |  |
 | 21h25 - 21H43 | 4 | Capture d'ecran de la page liste en mode responsive; reponse que la question pour partie 4 |  |  |
 | 22h10 - 22-39 | 5 | creation de la page detail.html |  |  |
-|  | 6 |  |  |  |
+| 23h30 - 23h54 | 6 | redifinition des couleur primary et success selon le chart ITU | recherche des couleurs dans la documentation | faire analyser directement le fichier bootstrap.min.css par l'IA |
 
 ### Questions posées par le TP
 
@@ -90,6 +90,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
   - **`textarea`** : Ajout du style `form-control` après consultation de la documentation Bootstrap qui n'était pas suggérer par l'IA.
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) : Comparaison avec la documentation Bootstrap 5.3 des Navbar, Tables, Badge, Forms... et teste des pages en mode responsive du navigateur.
 - **Apprentissage** (une phrase, avec vos mots) : Bootstrap possède des structruration propre a lui pour la gestion des div.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 6, niveau 3
+- **Essai seul avant le prompt** (durée, résultat) : 10min, je n'ai pu couvrir que les boutons et les textes en me référant à la documentation.
+- **Prompt envoyé** : « analyse https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css et reprend toutes les couleurs primary et success et change les respecrivement en 222E76 et 76B729 dans style.css »
+- **Réponse retenue** (résumé) : `seance-01/css/style.css` redéfinit les variables `--bs-primary` et `--bs-success` (thèmes clair et sombre) et les composants où Bootstrap écrit ces couleurs en dur (boutons, liens, tableaux, champs de formulaire, navigation, accordéon). Les nuances sont recalculées avec les formules de Bootstrap.
+- **Réponse rejetée ou modifiée**, avec la raison :
+  - **Texte noir sur fond success** : retiré `.text-bg-success { color: #000 }` et `.valid-tooltip { color: #000 }` pour garder les textes en blanc quand on a un backgroud vert.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : vérification des bouton, les badges et le focus des champs, puis changement de couleur du navbar en utilisant `bg-primary`.
+- **Apprentissage** (une phrase, avec vos mots) : L'IA a permis de couvrir toutes les classes existant dans bootstrap.min.css qui utilisent primary et success, en moins de temps que si je les avais faites une par une.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
