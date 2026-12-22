@@ -1,5 +1,81 @@
 <!DOCTYPE html>
 <html lang="fr">
+
+<?php
+require __DIR__ . '/inc/db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+  $emprunteur = trim($_POST['emprunteur'] ?? '');
+  $email = trim($_POST['email'] ?? '');
+  $equipement_id = trim($_POST['equipement'] ?? '');
+  $date_sortie = trim($_POST['date_sortie'] ?? '');
+  $date_retour = trim($_POST['date_retour'] ?? '');
+  $remarques = trim($_POST['remarques'] ?? '');
+  $errors = [];
+
+  if ($emprunteur === '') {
+    $errors[] = "Le nom de l'emprunteur est requis.";
+  }
+
+  if ($email === '') {
+    $errors[] = "L'e-mail est requis.";
+  } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "L'e-mail doit être valide.";
+  }
+
+  if ($equipement_id === '') {
+    $errors[] = "L'équipement est requis.";
+  } else {
+    $pdo = connecter();
+    $stmt = $pdo->prepare("SELECT 1 FROM equipements WHERE id = ? AND etat = 'Disponible'");
+    $stmt->execute([$equipement_id]);
+    if (!$stmt->fetchColumn()) {
+      $errors[] = "L'équipement sélectionné n'est pas disponible.";
+    }
+  }
+
+  if ($date_sortie === '') {
+    $errors[] = "La date de sortie est requise.";
+  }
+
+  if ($date_retour === '') {
+    $errors[] = "La date de retour est requise.";
+  } elseif ($date_sortie !== '' && $date_retour < $date_sortie) {
+    $errors[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+  }
+
+  if (empty($errors)) {
+    $pdo = null;
+    try {
+        $pdo = connecter();
+        $pdo->beginTransaction();
+        
+        $stmt = $pdo->prepare("INSERT INTO prets (emprunteur, email, equipement_id, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$emprunteur, $email, $equipement_id, $date_sortie, $date_retour, $remarques]);
+        
+        $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ?");
+        $stmt->execute([$equipement_id]);
+
+        $pdo->commit();
+
+        header('Location: liste.php');
+        exit;
+
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        $errors[] = "Échec : " . $e->getMessage();
+    }
+  }
+}
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements  where etat = \'Disponible\' ORDER BY reference')->fetchAll();
+
+$_GET["equipement"] = $_GET["equipement"] ?? null;
+
+?>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +107,7 @@
 
   <main class="container my-4">
     <h2>Nouveau prêt</h2>
-    <form action="#" method="post">
+    <form action="formulaire.php" method="post">
 
       <div class="mb-3">
         <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
@@ -46,10 +122,9 @@
       <div class="mb-3">
         <label for="equipement" class="form-label">Équipement</label>
         <select id="equipement" name="equipement" class="form-select">
-            <option value="VP-001">Vidéoprojecteur</option>
-            <option value="VP-002">Vidéoprojecteur 2</option>
-            <option value="PC-001">Ordinateur portable</option>
-            <option value="MIC-001">Microphone</option>
+            <?php foreach ($equipements as $eq): ?>
+                <option value="<?= e($eq['id']) ?>" <?= $_GET["equipement"] === e($eq['id']) ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
+            <?php endforeach; ?>
         </select>
       </div>
 
@@ -69,7 +144,17 @@
         <textarea id="remarques" name="remarques" class="form-control" rows="3"></textarea>
       </div>
 
-      <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+      <button type="submit" class="btn btn-primary mb-3">Enregistrer le prêt</button>
+
+      <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($errors) && $errors) { 
+        
+        ?>
+      <div class="alert alert-danger" role="alert">
+        <?php foreach ($errors as $error) { ?>
+          <li class="list-group-item"><?= e($error) ?></li>
+        <?php } ?>
+      </div>
+      <?php } ?>
     </form>
   </main>
 
