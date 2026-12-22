@@ -64,7 +64,7 @@ try {
                 <span class="badge text-bg-<?= $equipement['etat'] === 'Disponible' ? 'success' : ($equipement['etat'] === 'Prêté' ? 'warning' : 'danger') ?> ms-auto"><?= e($equipement['etat']) ?></span>
             </h5>
             <p class="card-text">Salle B12 - acheté en 2023</p>
-            <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+            <a href="<?= e($equipement['etat']) === 'Disponible' ? 'formulaire.php?equipement=' . e($equipement['id']) : '' ?>" class="btn btn-primary <?= e($equipement['etat']) === 'Disponible' ? '' : 'disabled' ?>">Emprunter</a>
         </div>
     </div>
 
