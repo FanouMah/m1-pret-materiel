@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10h32 - 11h13 | 1 | completion des trous dans les fichiers; remplissage du journal |  |  |
 | 11h30 - 11h55 | 2 | ajout de la liste dynamique php dans la page liste; mis a jour du journal |  |  |
 | 19h - 20h50 | 3 | rendre le formulaire fonctionnelle; ammelioration avec IA; mis a jour du journal |  |  |
-|  | 4 |  |  |  |
+| 21H50 - 22H25 | 4 | page detail dynamique; maj journal |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
