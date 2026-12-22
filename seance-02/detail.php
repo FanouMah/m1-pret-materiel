@@ -7,10 +7,14 @@ $equipement_id = $_GET['id'] ?? '';
 $erreur_technique = null; 
 
 try {
-    $stmt = $pdo->prepare('SELECT * FROM equipement WHERE id = ?');
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
     $stmt->execute([$equipement_id]);
     $equipement = $stmt->fetch();
-    
+
+    $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+    $stmt->execute([$equipement_id]);
+    $prets = $stmt->fetchAll();
+
 } catch (Exception $e) {
     $erreur_technique = $e->getMessage();
     $equipement = null;
@@ -56,8 +60,8 @@ try {
           <div class="card mb-3">
         <div class="card-body">
             <h5 class="card-title d-flex flex-wrap align-items-center gap-2">
-                VP-001 - Vidéoprojecteur
-                <span class="badge text-bg-success ms-auto">Disponible</span>
+                <?= e($equipement['reference']) ?> - <?= e($equipement['designation']) ?>
+                <span class="badge text-bg-<?= $equipement['etat'] === 'Disponible' ? 'success' : ($equipement['etat'] === 'Prêté' ? 'warning' : 'danger') ?> ms-auto"><?= e($equipement['etat']) ?></span>
             </h5>
             <p class="card-text">Salle B12 - acheté en 2023</p>
             <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
@@ -67,14 +71,12 @@ try {
     <h4>Historique des prêts</h4>
     <table class="table">
         <tbody>
+          <?php foreach ($prets as $pret) { ?>
             <tr>
-                <td>Rakoto</td>
-                <td>12/11 → 14/11</td>
+                <td><?= e($pret['emprunteur']) ?></td>
+                <td><?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_effective'] ?: $pret['date_retour_prevue']) ?></td>
             </tr>
-            <tr>
-                <td>Rasoa</td>
-                <td>03/11 → 05/11</td>
-            </tr>
+          <?php } ?>
         </tbody>
     </table>
     <?php } else { ?>
