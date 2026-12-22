@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
+
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,7 +48,16 @@
           </tr>
         </thead>
         <tbody>
+        <?php foreach ($equipements as $eq): ?>
           <tr>
+            <td><?= e($eq['reference']) ?></td>
+            <td><?= e($eq['designation']) ?></td>
+            <td><span class="badge text-bg-<?= $eq['etat'] === 'Disponible' ? 'success' : ($eq['etat'] === 'Prêté' ? 'warning' : 'danger') ?>"><?= e($eq['etat']) ?></span></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+          </tr>
+        <?php endforeach; ?>
+
+          <!-- <tr>
             <td>VP-001</td><td>Vidéoprojecteur</td>
             <td><span class="badge text-bg-success">Disponible</span></td>
             <td><a href="detail.php?ref=VP-001" class="btn btn-sm btn-outline-primary">Voir</a></td>
@@ -58,7 +76,7 @@
               <td>MIC-001</td><td>Microphone</td>
               <td><span class="badge text-bg-danger">En panne</span></td>
               <td><a href="detail.php?ref=MIC-001" class="btn btn-sm btn-outline-primary">Voir</a></td>
-          </tr>
+          </tr> -->
         </tbody>
       </table>
     </div>
