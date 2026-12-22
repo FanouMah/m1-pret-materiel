@@ -79,9 +79,15 @@ try {
           <?php } ?>
         </tbody>
     </table>
-    <?php } else { ?>
-      <p class="text-muted">équipement non trouvé.</p>
-    <?php } ?>
+    <?php } else {
+      if ($erreur_technique !== null) { ?>
+          <div class="alert alert-danger" role="alert">
+              Erreur lors de la récupération des informations de l'équipement.
+          </div>
+        <?php } else {
+        http_response_code(404);  ?>
+        <p class="text-muted">équipement non trouvé.</p>
+    <?php } }?>
 </main>
 
   <footer class="text-center text-body-secondary small border-top py-3 mt-auto">
