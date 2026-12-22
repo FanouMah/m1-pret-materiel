@@ -1,3 +1,23 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$equipement_id = $_GET['id'] ?? '';
+$erreur_technique = null; 
+
+try {
+    $stmt = $pdo->prepare('SELECT * FROM equipement WHERE id = ?');
+    $stmt->execute([$equipement_id]);
+    $equipement = $stmt->fetch();
+    
+} catch (Exception $e) {
+    $erreur_technique = $e->getMessage();
+    $equipement = null;
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -32,7 +52,8 @@
 
   <main class="container my-4">
     <a href="liste.php" class="btn btn-outline-primary mb-3"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
-    <div class="card mb-3">
+    <?php if ($equipement) { ?>
+          <div class="card mb-3">
         <div class="card-body">
             <h5 class="card-title d-flex flex-wrap align-items-center gap-2">
                 VP-001 - Vidéoprojecteur
@@ -56,11 +77,20 @@
             </tr>
         </tbody>
     </table>
+    <?php } else { ?>
+      <p class="text-muted">équipement non trouvé.</p>
+    <?php } ?>
 </main>
 
   <footer class="text-center text-body-secondary small border-top py-3 mt-auto">
     <p class="mb-0">© 2026 ITUniversity</p>
   </footer>
+  <?php if ($erreur_technique !== null) { ?>
+  <script>
+    // Détail technique pour le développeur (F12 > Console), jamais affiché dans la page
+    console.error(<?= json_encode($erreur_technique, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>);
+  </script>
+  <?php } ?>
   <script>
     const page = location.pathname.split('/').pop() || 'index.php';
     document.querySelectorAll('.navbar .nav-link').forEach(lien => {
