@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 10h32 - 11h13 | 1 | completion des trous dans les fichiers; remplissage du journal |  |  |
 | 11h30 - 11h55 | 2 | ajout de la liste dynamique php dans la page liste; mis a jour du journal |  |  |
-|  | 3 |  |  |  |
+| 19h - 20h50 | 3 | rendre le formulaire fonctionnelle; ammelioration avec IA; mis a jour du journal |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Apres une actualisation la page liste s'actualise sans aucune action. sans redirection, la page formulare renvoi la requete.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | avec les attributs html, les message d'erreur sont afficher par les input; sans les attributs html, les message d'erreurs que j'ai mis s'affiche en liste | oui |
+| E-mail invalide | avec le type email, c'est le message html qui s'affiche; en type texte, c'est le message d'erreur que j'ai mis qui s'affiche `"L'e-mail doit être valide."` | oui |
+| Retour antérieur à la sortie | message d'erreur `"La date de retour ne peut pas être antérieure à la date de sortie".` | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | redirection vers la page liste et l'état de l'equipement change en `Prêté` | oui |
+| Actualisation (F5) après enregistrement | la page liste s'actualise | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | erreur `"L'équipement sélectionné n'est pas disponible."` | oui |
 
 ---
 
@@ -121,6 +121,27 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée**, avec la raison : aucune pour l'instant
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : à faire : execution de `php init.php` puis le message « Base créée : 4 équipements » s'affiche correctement.Le fichier `data/pret.sqlite` apparaît dans seance-02\data.
 - **Apprentissage** (une phrase, avec vos mots) : `exec` est utiliser pour plusieurs requetes. `fetchColumn` renvoi juste la première colonne de la première ligne.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 35 min, le formulaire fonctionne avec les les message d'erreur, l'insertion et les redirection.
+- **Prompt envoyé** : « Analyse le code de @seance-02/formulaire.php , dit si il y a des element manquante par rapport aux exigece du cahier de charge ci dessous, explore des piste d'ammelioration pour le code. » (suivi du tableau des 9 exigences : GET/POST, liste des équipements disponibles, présélection `?equipement=3`, validation serveur, erreurs et valeurs conservées, transaction, requêtes préparées, échappement, redirection)
+- **Réponse retenue** (résumé) : toutes les exigences étaient remplies sauf la 5 (valeurs saisies non conservées).
+  - valeurs saisies reprises dans les champs, et échappées avec la fonction e();
+  - traitement PHP placé avant le HTML, avec une seule connexion ;
+  - disponibilité revérifiée dans la transaction (`rowCount()`) ;
+  - message déplacé au-dessus du formulaire ;
+  - contrôle du format des dates.
+  Autres retouches : `NULL` pour des remarques vides, titre de la page, `form-label`, `aria-current` retiré du HTML, message si aucun équipement n'est disponible.
+- **Réponse rejetée ou modifiée**, avec la raison :
+  - **Message d'erreur technique** : L'IA suggère de l'afficher dans error_log() et montrer un message générique dans la page. J'ai décidé d'afficher dans la console JS (`console.error`), pour rester visible avec F12.
+  - **Titre de la page** : "Nouveau prêt | Prêt de matériel" au lieu de "Nouveau prêt", pour correspondre aux autres pages.
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : par l'IA, `php -l` (aucune erreur de syntaxe), puis tests avec `php -S` et `curl` sur une **copie** du dossier.
+  - Un POST valide redirige vers `liste.php` (302) et passe VP-001 à « Prêté ».
+  - Un POST invalide affiche les 4 erreurs, mais les champs reviennent vides.
+  - `?equipement=3` présélectionne le Raspberry Pi.
+- **Apprentissage** (une phrase, avec vos mots) : optimisation et ammelioration de code selon certaint structure et fonctions.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
