@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11h30 - 11h55 | 2 | ajout de la liste dynamique php dans la page liste; mis a jour du journal |  |  |
 | 19h - 20h50 | 3 | rendre le formulaire fonctionnelle; ammelioration avec IA; mis a jour du journal |  |  |
 | 21H50 - 22H25 | 4 | page detail dynamique; maj journal |  |  |
-|  | 5 |  |  |  |
+| 22h45 - 23h18 | 5 | utilisation des fichier include |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 31 pour header et 21 pour footer. `require` provoque une erreur et arrête tout si le fichier est introuvable tandis que `include` juste un avertissement. Les variables defini dans l'un est partager dans l'autre donc risque d'etre ecrasser si on le re defini.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 

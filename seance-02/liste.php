@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr">
-
 <?php
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+$titre = 'Équipements';
 ?>
 
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
-  <header>
-    <nav class="navbar navbar-expand-md bg-primary navbar-dark">
-      <div class="container">
-        <a class="navbar-brand" href="index.php">Prêt de matériel</a>
-
-        <div class="collapse navbar-collapse" id="menu">
-          <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.php">Équipements</a></li>
-            <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
-          </ul>
-        </div>
-        <img src="https://www.ituniversity.mg/wp-content/uploads/2026/08/ITU_logo_MAJ_negatif_sans_fond.png" alt="Logo ITUniversity" height="25" class="me-2"> 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
-                aria-label="Afficher la navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>
-    </nav>
-  </header>
+<?php include __DIR__ . '/inc/header.php'; ?>
 
   <main class="container my-4">
     <h2>Équipements</h2>
@@ -82,18 +53,4 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
     </div>
   </main>
 
-  <footer class="text-center text-body-secondary small border-top py-3 mt-auto">
-    <p class="mb-0">© 2026 ITUniversity</p>
-  </footer>
-  <script>
-    const page = location.pathname.split('/').pop() || 'index.php';
-    document.querySelectorAll('.navbar .nav-link').forEach(lien => {
-      if (lien.getAttribute('href') === page) {
-        lien.classList.add('active');
-        lien.setAttribute('aria-current', 'page');
-      }
-    });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+  <?php include __DIR__ . '/inc/footer.php'; ?>
