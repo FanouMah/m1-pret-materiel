@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 10h32 - 11h13 | 1 | completion des trous dans les fichiers; remplissage du journal |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : pour `php init.php` le résultat doit est la même car les DROP TABLE effacent les tables avant de les recréer. `PDO::ERRMODE_EXCEPTION` est un mode d'erreur qui lance une exception quand il y a une erreur. Le fichier `.sqlite` n'est pas versionné car il contient la base de donnée.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,23 +102,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 5min,  complétion des trous dans schema.sql
+- **Prompt envoyé** : « analyse schema.sql si toutes est correctes »
+- **Réponse retenue** (résumé) : le schéma est correct et cohérent, sans modification du fichier.
+- **Réponse rejetée ou modifiée**, avec la raison : aucune pour l'instant
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : par l'IA, exécution de `schema.sql` avec PHP et SQLite en mémoire.
+- **Apprentissage** (une phrase, avec vos mots) : aucune pour l'instant
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 15min, recherche dans la documentation de php trop long.
+- **Prompt envoyé** : « analyse @seance-02/init.php , suggere les éléments a remplir pour les tours "___" et explique pourquoi »
+- **Réponse retenue** (résumé) : explication sans modifier le fichier.
+  - Ligne 9 : `exec`, qui exécute du SQL sans résultat à lire et accepte plusieurs requêtes séparées par `;` (tout `schema.sql`). `query` n'en exécute qu'une seule, et `prepare` est fait pour une requête avec des paramètres.
+  - Ligne 11 : `fetchColumn`, qui renvoie directement la valeur de la première colonne de la première ligne (le `COUNT(*)`), au lieu d'un tableau comme `fetch`.
+- **Réponse rejetée ou modifiée**, avec la raison : aucune pour l'instant
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : à faire : execution de `php init.php` puis le message « Base créée : 4 équipements » s'affiche correctement.Le fichier `data/pret.sqlite` apparaît dans seance-02\data.
+- **Apprentissage** (une phrase, avec vos mots) : `exec` est utiliser pour plusieurs requetes. `fetchColumn` renvoi juste la première colonne de la première ligne.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
