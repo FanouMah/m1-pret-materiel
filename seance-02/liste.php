@@ -1,22 +1,11 @@
-<!DOCTYPE html>
-<html lang="fr">
-
 <?php
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+$titre = 'Équipements';
 ?>
-
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
 
 <?php include __DIR__ . '/inc/header.php'; ?>
 
@@ -65,15 +54,3 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
   </main>
 
   <?php include __DIR__ . '/inc/footer.php'; ?>
-  <script>
-    const page = location.pathname.split('/').pop() || 'index.php';
-    document.querySelectorAll('.navbar .nav-link').forEach(lien => {
-      if (lien.getAttribute('href') === page) {
-        lien.classList.add('active');
-        lien.setAttribute('aria-current', 'page');
-      }
-    });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>

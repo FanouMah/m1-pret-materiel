@@ -94,17 +94,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
+
+$titre = 'Nouveau prêt';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nouveau prêt | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
 <?php include __DIR__ . '/inc/header.php'; ?>
 
   <main class="container my-4">
@@ -168,21 +160,3 @@ $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' 
   </main>
 
   <?php include __DIR__ . '/inc/footer.php'; ?>
-  <?php if ($erreur_technique !== null): ?>
-  <script>
-    // Détail technique pour le développeur (F12 > Console), jamais affiché dans la page
-    console.error(<?= json_encode($erreur_technique, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>);
-  </script>
-  <?php endif; ?>
-  <script>
-    const page = location.pathname.split('/').pop() || 'index.php';
-    document.querySelectorAll('.navbar .nav-link').forEach(lien => {
-      if (lien.getAttribute('href') === page) {
-        lien.classList.add('active');
-        lien.setAttribute('aria-current', 'page');
-      }
-    });
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
