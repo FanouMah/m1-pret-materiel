@@ -1,6 +1,8 @@
 <?php
 const DB_FILE = __DIR__ . '/../data/pret.sqlite';
 
+$erreur_technique = null;
+
 function connecter(): PDO
 {
     $pdo = new PDO('sqlite:' . DB_FILE);

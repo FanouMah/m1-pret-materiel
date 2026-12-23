@@ -27,7 +27,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
-1. `$erreur_technique` remis à `null` par `header.php` : toujours présent (`inc/header.php`).
+1. `$erreur_technique` remis à `null` par `header.php` : corrigé, la variable est initialisée dans `src/db.php` et non plus dans `inc/header.php`.
 2. Badge et noms d'état recopiés : toujours présent (`template/liste.php`, `template/detail.php`).
 3. Transaction et validation réécrites dans chaque page : toujours présent, le traitement est encore dans `template/formulaire.php`.
 

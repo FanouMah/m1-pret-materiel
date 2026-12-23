@@ -1,5 +1,3 @@
-<?php $erreur_technique = null; ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
