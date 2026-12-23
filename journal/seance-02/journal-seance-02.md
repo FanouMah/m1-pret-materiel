@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002439 |
 | **Nom et prénom** | MAHAFALIARIMBOLA Fanomezantsoa |
 | **Date** | 22/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | ≈5h |
 | **Dépôt public** | [https://github.com/FanouMah/m1-pret-materiel](https://github.com/FanouMah/m1-pret-materiel) |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | 09d0128 |
 | **Système et version de PHP** | `8.3.38` |
 
 ---
