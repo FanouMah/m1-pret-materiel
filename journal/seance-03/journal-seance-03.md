@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+| 20H46 -  | 1 | <ul> <li>`/` ou `/equipements` : URI et chemin `/` ou `/equipements` </li> <li>`/equipements/3?q=cam` : URI affiche `/equipements/3?q=cam`; chemin affiche `/equipements/3`; Requête affiche `q=cam`</li> <li>`/n-importe-quoi.` : erreur `The requested resource /equipements/n-importe-quoi. was not found on this server.`</li> </ul> |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
