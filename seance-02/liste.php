@@ -5,13 +5,17 @@ $q = $_GET['q'] ?? '';
 
 try {
     $pdo = connecter();
-    $sql = "SELECT * FROM equipements WHERE designation = ? ORDER BY reference";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$q]);
-    $equipements = $stmt->fetchAll();
-    
-    // $equipements = $pdo->query($sql)->fetchALL();
 
+    if ($q === '') {
+      $sql = "SELECT * FROM equipements ORDER BY reference";
+      $stmt = $pdo->query($sql);
+      $equipements = $stmt->fetchAll();
+    } else {
+      $sql = "SELECT * FROM equipements WHERE designation = ? ORDER BY reference";
+      $stmt = $pdo->prepare($sql);
+      $stmt->execute([$q]);
+      $equipements = $stmt->fetchAll();
+    }
 } catch (Exception $e) {
     $erreur_technique = $e->getMessage();
     $equipements = [];
