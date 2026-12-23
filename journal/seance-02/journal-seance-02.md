@@ -180,8 +180,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) : A  
+- **Démarche suivie** : 
 - **Résultat** (captures dans `journal/seance-02/captures/`) :  
 - **Limites constatées** :
 

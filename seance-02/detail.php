@@ -40,11 +40,31 @@ $titre = $equipement ? $equipement['designation'] : '404';
 
     <h4>Historique des prêts</h4>
     <table class="table">
+        <thead>
+            <tr>
+                <th>Emprunteur</th>
+                <th>Date de sortie</th>
+                <th>Retour prévu</th>
+                <th>Retour effectif</th>
+            </tr>
+        </thead>
         <tbody>
           <?php foreach ($prets as $pret) { ?>
             <tr>
                 <td><?= e($pret['emprunteur']) ?></td>
-                <td><?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_effective'] ?: $pret['date_retour_prevue']) ?></td>
+                <td><?= e($pret['date_sortie']) ?></td>
+                <td><?= e($pret['date_retour_prevue']) ?></td>
+                <td>
+                    <?php if ($pret['date_retour_effective']) { 
+                    echo e($pret['date_retour_effective']);
+                    } else { ?>
+                        <form action="retour.php" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id_pret" value="<?= e($pret['id']) ?>">
+                            <input type="hidden" name="id_equipement" value="<?= e($pret['equipement_id']) ?>">
+                            <button type="submit" class="btn btn-sm btn-primary">Retour</button>
+                        </form>
+                    <?php } ?>
+                </td>
             </tr>
           <?php } ?>
         </tbody>
