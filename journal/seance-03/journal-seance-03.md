@@ -95,13 +95,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10min, utilisation de [0-9]
+- **Prompt envoyé** : « quelles sont les regex a utiliser dans les trous de reoutes.php et pourquoi »
+- **Réponse retenue (résumé)** : Les deux trous se remplissent avec `\d+`. `\d` = un chiffre, `+` = au moins un (`\d*` accepterait un id vide), les parenthèses capturent l'id passé à l'action, `^` et `$` imposent le chemin entier.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : explication sur [stackoverflow](stackoverflow.com/questions/2841550/what-does-d-mean-in-a-regular-expression) qui dit que `\d` veut dire digit et + pour plus qu'un.
+- **Apprentissage (une phrase, avec vos mots)** : utilisation des sytaxe regex pour inclure que les chiffre
 
 ### Échange n° 2
 
