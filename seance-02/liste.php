@@ -1,8 +1,26 @@
 <?php
 require __DIR__ . '/inc/db.php';
 
-$pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$q = $_GET['q'] ?? '';
+
+try {
+    $pdo = connecter();
+
+    if ($q === '') {
+      $sql = "SELECT * FROM equipements ORDER BY reference";
+      $stmt = $pdo->query($sql);
+      $equipements = $stmt->fetchAll();
+    } else {
+      $sql = "SELECT * FROM equipements WHERE designation = ? ORDER BY reference";
+      $stmt = $pdo->prepare($sql);
+      $stmt->execute([$q]);
+      $equipements = $stmt->fetchAll();
+    }
+} catch (Exception $e) {
+    $erreur_technique = $e->getMessage();
+    $equipements = [];
+}
+
 
 $titre = 'Équipements';
 ?>
@@ -10,7 +28,13 @@ $titre = 'Équipements';
 <?php include __DIR__ . '/inc/header.php'; ?>
 
   <main class="container my-4">
-    <h2>Équipements</h2>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 mb-3">
+      <h2 class="mb-0">Équipements</h2>
+      <form class="d-flex" role="search" method="get" action="liste.php">
+        <input class="form-control me-2" name="q" type="search" placeholder="Désignation" value="<?= e($q) ?>"/>
+        <button class="btn btn-outline-success" type="submit">Rechercher</button>
+      </form>
+    </div>
     <div class="table-responsive">
       <table class="table table-striped table-hover">
         <thead>
