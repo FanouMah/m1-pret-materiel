@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19h - 20h50 | 3 | rendre le formulaire fonctionnelle; ammelioration avec IA; mis a jour du journal |  |  |
 | 21H50 - 22H25 | 4 | page detail dynamique; maj journal |  |  |
 | 22h45 - 23h18 | 5 | utilisation des fichier include |  |  |
-|  | 6 |  |  |  |
-|  | 7 |  |  |  |
+| ≈30min | 6 | ajout de la recherche par designation; ajoute re requete préparé; test des failles d'injection et XSS | liste vide quand $q est vide |requete sans $q si vide |
+| ≈30min | 7 | ajout du formulaire de retour; creation de retour.php avec les traitement; ammelioration du traitement avec IA |  |  |
 
 ### Questions posées par le TP
 
@@ -215,45 +215,57 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+- GET : les agrement sont éxplosé dans l'url, utiliser plutôt pour les requetes de lectures.
+- POST : plus sécurisé car les argement ne sont pas éxposé. utiliser pour les requetes d'ecritures.
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+- pour se proteger contre les injection sql 
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
+- convertie les caractères speciaux en entités HTML. XSS
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+- pour que la requête ne soit pas re-envoyé quand on actualise la page
 
 **5\. Différence entre `include` et `require`**
+- `include` : non obligatoire
+- `require` : obligatoire
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
+ - les fichier ne doivent pas etre regrouper dans un meme repertoire mais doit etre structuré 
+ - les affichage et traitement doivent etre séparer en differente fichier 
 
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
-- **Une notion encore floue** :  
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
-- **Question à poser en début de séance 3** :
+- **Une notion maintenant claire** : requête préparé, faille XSS
+- **Une notion encore floue** :  PDO (toutes les syntaxe ne sont pas encore bien maitrisé)
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : - 
+- **Part du travail assistée par l'IA** (estimation en %) :  25%
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 
+  - 1\. `$erreur_technique` est remis à `null` par `header.php`, l'erreur n'est jamais affichée
+  - 2\. Le badge d'état et les noms d'état sont recopiés dans plusieurs fichiers
+  - 3\. Le même code de transaction et de validation est réécrit dans chaque page
+- **Question à poser en début de séance 3** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] Captures dans `journal/seance-02/captures/`  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
 - [ ] Tag `seance-02` créé et poussé
