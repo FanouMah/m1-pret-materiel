@@ -108,10 +108,13 @@ $equipements = $pdo->query($sql)->fetchALL();
 ### Expérience B : faille XSS
 
 - **Ligne de code sans échappement** :  
-- **Valeur enregistrée** :  
-- **Comportement observé dans la page** :  
-- **Explication** :  
-- **Correction appliquée et résultat** :
+    ```php
+    <td><?= $pret['emprunteur'] ?></td>
+    ```
+- **Valeur enregistrée** :  `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** :  une alert avec le message "XSS" s'affiche a l'ouverture de la page.
+- **Explication** : `$pret['emprunteur']` est par lue par HTML comme un code et le script JS est éxécuté.
+- **Correction appliquée et résultat** : utilisation de la fonction e() qui utilise htmlspecialchars qui va convertire les caractères spéciaux en entités HTML.
 
 ---
 
