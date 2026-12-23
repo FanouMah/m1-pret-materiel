@@ -105,13 +105,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, auccun résultat
+- **Prompt envoyé** : « quels sont les trous de router.php et pourquoi »
+- **Réponse retenue (résumé)** : Ligne 7 : `preg_match` (teste le motif, renvoie 1 si correspondance, remplit `$trouve`). Ligne 17 : `'intval'` (convertit les captures en entiers). Ligne 22 : `405` (code pour méthode non autorisé). Ligne 24 : `404` (code d'erreur pour not found). Remarque : `erreur()` doit se terminer par `exit` (type `never`) et appeler `http_response_code()`, sinon le 404 s'affiche après le 405.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : doccumentation sur `preg_match`, `intval` et les code d'erreur 405 et 404
+- **Apprentissage (une phrase, avec vos mots)** : utilité de `preg_match` et `intval`
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
