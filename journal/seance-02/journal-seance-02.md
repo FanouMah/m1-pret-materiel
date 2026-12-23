@@ -80,11 +80,30 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
+- **Requête avec concaténation** (copiez la ligne de code) : 
+```php
+$sql = "SELECT * FROM equipements WHERE designation = '".$q."' ORDER BY reference";
+$equipements = $pdo->query($sql)->fetchALL();
+```
 - **Recherche normale** (valeur saisie et résultat) :  
+  - valeur : Caméra ;
+  - résutat : seulement l'equipement Caméra qui s'affiche
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+  - requete :
+    ```sql
+    SELECT * FROM equipements WHERE designation = '' OR  '1' = '1' ORDER BY reference 
+    ```
+  - résultat : toutes les équipements
+- **Correction appliquée** (copiez la ligne de code) :
+  utilisation de `prepare`
+    ```php
+    $sql = "SELECT * FROM equipements WHERE designation = ? ORDER BY reference";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$q]);
+    $equipements = $stmt->fetchAll();
+    ```
+
+- **Résultat après correction** : auccune resultat avec la recherche `' OR '1'='1`
 
 ### Expérience B : faille XSS
 
@@ -153,7 +172,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Warning : Undefined variable $erreur_technique in {chemin}\m1-pret-materiel\seance-02\inc\footer.php on line 4 | $erreur_technique non definit dans la page liste pourtant footer.php l'appelle | ajoute de `<?php $erreur_technique = null; ?>` dans header.php et le retirer dans les autres pages | toujours declarer les variabler utiliser dans footer.php directement dans header.php |
 
 ---
 
