@@ -59,8 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
-
+> Réponse : non, il faut aussi utiliser les echapement pour proteger contre les attaque XSS. Ils ne sont pas interchangeables car il sont completement different. l'echapement est au niveau du code html, prepare est au niveau du code sql.
 ---
 
 ## 3\. Tests du formulaire (partie 3\)
