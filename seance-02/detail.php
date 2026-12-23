@@ -26,6 +26,11 @@ $titre = $equipement ? $equipement['designation'] : '404';
 
   <main class="container my-4">
     <a href="liste.php" class="btn btn-outline-primary mb-3"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
+    <?php if (($_GET['retour'] ?? '') === 'ok') { ?>
+      <div class="alert alert-success" role="alert">Le retour a bien été enregistré.</div>
+    <?php } elseif (($_GET['retour'] ?? '') === 'erreur') { ?>
+      <div class="alert alert-danger" role="alert">Erreur lors de l'enregistrement du retour.</div>
+    <?php } ?>
     <?php if ($equipement) { ?>
           <div class="card mb-3">
         <div class="card-body">
@@ -40,11 +45,30 @@ $titre = $equipement ? $equipement['designation'] : '404';
 
     <h4>Historique des prêts</h4>
     <table class="table">
+        <thead>
+            <tr>
+                <th>Emprunteur</th>
+                <th>Date de sortie</th>
+                <th>Retour prévu</th>
+                <th>Retour effectif</th>
+            </tr>
+        </thead>
         <tbody>
           <?php foreach ($prets as $pret) { ?>
             <tr>
                 <td><?= e($pret['emprunteur']) ?></td>
-                <td><?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_effective'] ?: $pret['date_retour_prevue']) ?></td>
+                <td><?= e($pret['date_sortie']) ?></td>
+                <td><?= e($pret['date_retour_prevue']) ?></td>
+                <td>
+                    <?php if ($pret['date_retour_effective']) { 
+                    echo e($pret['date_retour_effective']);
+                    } else { ?>
+                        <form action="retour.php" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id_pret" value="<?= e($pret['id']) ?>">
+                            <button type="submit" class="btn btn-sm btn-primary">Retour</button>
+                        </form>
+                    <?php } ?>
+                </td>
             </tr>
           <?php } ?>
         </tbody>
