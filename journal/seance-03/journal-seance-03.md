@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 20H46 - 20h57; 21h40 - 21h56  | 1 | <ul> <li>`/` ou `/equipements` : URI et chemin `/` ou `/equipements` </li> <li>`/equipements/3?q=cam` : URI affiche `/equipements/3?q=cam`; chemin affiche `/equipements/3`; Requête affiche `q=cam`</li> <li>`/n-importe-quoi.` : erreur `The requested resource /equipements/n-importe-quoi. was not found on this server.`</li> </ul> |  |  |
-|  | 2 |  |  |  |
+| 22H24 - 23H37 | 2 | ajout des tables de routes; fonction de routage; fonction actions; test dans index |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -52,7 +52,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` decompose un tableau en plusieurs arguments séparés. distinguer 404 et 405 pour avoir des types d'erreur differents. convertir les paramètres en entiers à cet endroit car le regex n'accepte de les digit.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -95,23 +95,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10min, utilisation de [0-9]
+- **Prompt envoyé** : « quelles sont les regex a utiliser dans les trous de reoutes.php et pourquoi »
+- **Réponse retenue (résumé)** : Les deux trous se remplissent avec `\d+`. `\d` = un chiffre, `+` = au moins un (`\d*` accepterait un id vide), les parenthèses capturent l'id passé à l'action, `^` et `$` imposent le chemin entier.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : explication sur [stackoverflow](stackoverflow.com/questions/2841550/what-does-d-mean-in-a-regular-expression) qui dit que `\d` veut dire digit et + pour plus qu'un.
+- **Apprentissage (une phrase, avec vos mots)** : utilisation des sytaxe regex pour inclure que les chiffre
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
-- **Réponse rejetée ou modifiée, avec la raison** :  
-- **Vérification effectuée (documentation, test, relecture du code)** :  
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, auccun résultat
+- **Prompt envoyé** : « quels sont les trous de router.php et pourquoi »
+- **Réponse retenue (résumé)** : Ligne 7 : `preg_match` (teste le motif, renvoie 1 si correspondance, remplit `$trouve`). Ligne 17 : `'intval'` (après `array_shift` qui retire la correspondance complète, convertit les captures en entiers ; `...` les passe en arguments à l'action). Ligne 22 : `405` (code pour méthode non autorisé). Ligne 24 : `404` (code d'erreur pour not found). Remarque : `erreur()` doit se terminer par `exit` (type `never`) et appeler `http_response_code()`, sinon le 404 s'affiche après le 405.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : doccumentation sur `preg_match`, `intval` et les code d'erreur 405 et 404
+- **Apprentissage (une phrase, avec vos mots)** : utilité de `preg_match` et `intval`
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -123,7 +123,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
+| Erreur 404 : Page introuvable.; seance-03\src\helpers.php; ligne 4 | `?q=cam` doit etre retirer pour `/equipements/3?q=cam` | replacer `rtrim` par `parse_url` |  |
+| Erreur 404 : Page introuvable. afficher apres Erreur 405; seance-03\src\router.php; ligne 22 | le code continue a lire apres `erreur(405, 'Méthode non autorisée pour cette adresse.');` | ajouter `exit` |  |
 
 ---
 
