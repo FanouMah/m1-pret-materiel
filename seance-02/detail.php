@@ -4,7 +4,6 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 
 $equipement_id = $_GET['id'] ?? '';
-$erreur_technique = null; 
 
 try {
     $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');

@@ -18,7 +18,6 @@ $date_sortie = '';
 $date_retour = '';
 $remarques = '';
 $errors = [];
-$erreur_technique = null;                     // détail affiché seulement dans la console JS
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
