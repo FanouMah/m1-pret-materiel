@@ -26,6 +26,11 @@ $titre = $equipement ? $equipement['designation'] : '404';
 
   <main class="container my-4">
     <a href="liste.php" class="btn btn-outline-primary mb-3"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
+    <?php if (($_GET['retour'] ?? '') === 'ok') { ?>
+      <div class="alert alert-success" role="alert">Le retour a bien été enregistré.</div>
+    <?php } elseif (($_GET['retour'] ?? '') === 'erreur') { ?>
+      <div class="alert alert-danger" role="alert">Erreur lors de l'enregistrement du retour.</div>
+    <?php } ?>
     <?php if ($equipement) { ?>
           <div class="card mb-3">
         <div class="card-body">
@@ -60,7 +65,6 @@ $titre = $equipement ? $equipement['designation'] : '404';
                     } else { ?>
                         <form action="retour.php" method="post" class="d-flex gap-2">
                             <input type="hidden" name="id_pret" value="<?= e($pret['id']) ?>">
-                            <input type="hidden" name="id_equipement" value="<?= e($pret['equipement_id']) ?>">
                             <button type="submit" class="btn btn-sm btn-primary">Retour</button>
                         </form>
                     <?php } ?>
