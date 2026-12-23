@@ -10,7 +10,13 @@ $titre = 'Équipements';
 <?php include __DIR__ . '/inc/header.php'; ?>
 
   <main class="container my-4">
-    <h2>Équipements</h2>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 mb-3">
+      <h2 class="mb-0">Équipements</h2>
+      <form class="d-flex" role="search" method="get" action="liste.php">
+        <input class="form-control me-2" name="q" type="search" placeholder="Désignation"/>
+        <button class="btn btn-outline-success" type="submit">Rechercher</button>
+      </form>
+    </div>
     <div class="table-responsive">
       <table class="table table-striped table-hover">
         <thead>
