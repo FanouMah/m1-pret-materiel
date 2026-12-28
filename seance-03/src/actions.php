@@ -1,7 +1,8 @@
 <?php
 
-function action_accueil() {
-    echo "action_accueil\n";
+function action_accueil(): void
+{
+    vue('accueil', [], 'Accueil');
 }
 
 function action_liste() {

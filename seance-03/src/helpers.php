@@ -39,7 +39,7 @@ function rediriger(string $chemin): never
 function erreur(int $code, string $message): never
 {
     http_response_code($code);
-    vue('erreur', ['message' => $message], 'Erreur');
+    vue('erreur', ['message' => $message], $code);
     exit;
 }
 
