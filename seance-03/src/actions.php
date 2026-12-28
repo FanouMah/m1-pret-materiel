@@ -5,8 +5,33 @@ function action_accueil(): void
     vue('accueil', [], 'Accueil');
 }
 
-function action_liste() {
-    echo "action_liste\n";
+function action_liste(): void
+{
+    $q = $_GET['q'] ?? '';
+    $erreur_technique = null;
+
+    try {
+        $pdo = connecter();
+
+        if ($q === '') {
+            $stmt = $pdo->query('SELECT * FROM equipements ORDER BY reference');
+        } else {
+            $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation like ? ORDER BY reference');
+            $stmt->execute(["%$q%"]);
+        }
+        $equipements = $stmt->fetchAll();
+    } catch (Exception $e) {
+        $erreur_technique = $e->getMessage();
+        $equipements = [];
+    }
+
+    $donnees = [
+        'equipements'      => $equipements,
+        'q'                => $q,
+        'erreur_technique' => $erreur_technique,
+    ];
+
+    vue('liste', $donnees, 'Équipements');
 }
 
 function action_detail(int $id) {
