@@ -23,8 +23,3 @@ function action_enregistrer() {
 function action_retour(int $id) {
     echo "action_retour($id)\n";
 }
-
-function erreur(int $code, string $message) {
-    http_response_code($code);
-    echo "Erreur $code : $message\n";
-}
