@@ -34,8 +34,38 @@ function action_liste(): void
     vue('liste', $donnees, 'Équipements');
 }
 
-function action_detail(int $id) {
-    echo "action_detail($id)\n";
+function action_detail(int $id): void
+{
+    $erreur_technique = null;
+    $prets = [];
+
+    try {
+        $pdo = connecter();
+
+        $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+        $stmt->execute([$id]);
+        $equipement = $stmt->fetch();
+
+        if ($equipement === false) {
+            erreur(404, 'Équipement introuvable.');
+        }
+
+        $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+        $stmt->execute([$id]);
+        $prets = $stmt->fetchAll();
+    } catch (Exception $e) {
+        $erreur_technique = $e->getMessage();
+        $equipement = null;
+    }
+
+    $donnees = [
+        'equipement'       => $equipement,
+        'prets'            => $prets,
+        'retour'           => $_GET['retour'] ?? '',
+        'erreur_technique' => $erreur_technique,
+    ];
+
+    vue('detail', $donnees, $equipement ? $equipement['designation'] : 'Erreur');
 }
 
 function action_formulaire() {
