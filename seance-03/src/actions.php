@@ -36,6 +36,11 @@ function action_liste(): void
 
 function action_detail(int $id): void
 {
+    // Message laissé en session par action_retour : lu une seule fois, puis effacé
+    session_start();
+    $message = $_SESSION['message_retour'] ?? null;
+    unset($_SESSION['message_retour']);
+
     $erreur_technique = null;
     $prets = [];
 
@@ -61,7 +66,7 @@ function action_detail(int $id): void
     $donnees = [
         'equipement'       => $equipement,
         'prets'            => $prets,
-        'retour'           => $_GET['retour'] ?? '',
+        'message'          => $message,
         'erreur_technique' => $erreur_technique,
     ];
 
@@ -200,9 +205,10 @@ function action_retour(int $id): void
 {
     date_default_timezone_set('Indian/Antananarivo');
 
+    session_start();
+
     $pdo = connecter();
     $id_equipement = null;
-    $resultat = 'erreur';
 
     try {
         $pdo->beginTransaction();
@@ -231,15 +237,24 @@ function action_retour(int $id): void
         }
 
         $pdo->commit();
-        $resultat = 'ok';
+        $_SESSION['message_retour'] = ['type' => 'success', 'texte' => 'Le retour a bien été enregistré.'];
+    } catch (RuntimeException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        $_SESSION['message_retour'] = ['type' => 'danger', 'texte' => $e->getMessage()];
     } catch (Exception $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
+        $_SESSION['message_retour'] = ['type' => 'danger', 'texte' => "Erreur lors de l'enregistrement du retour."];
     }
 
+    // Prêt inconnu : pas de fiche où afficher le message, on répond 404 avec ce message
     if ($id_equipement === null) {
-        rediriger('/equipements');
+        $texte = $_SESSION['message_retour']['texte'];
+        unset($_SESSION['message_retour']);
+        erreur(404, $texte);
     }
-    rediriger('/equipements/' . $id_equipement . '?retour=' . $resultat);
+    rediriger('/equipements/' . $id_equipement);
 }

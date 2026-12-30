@@ -1,9 +1,7 @@
     <a href="<?= url('/equipements') ?>" class="btn btn-outline-primary mb-3"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
 
-    <?php if ($retour === 'ok') { ?>
-      <div class="alert alert-success" role="alert">Le retour a bien été enregistré.</div>
-    <?php } elseif ($retour === 'erreur') { ?>
-      <div class="alert alert-danger" role="alert">Erreur lors de l'enregistrement du retour.</div>
+    <?php if ($message) { ?>
+      <div class="alert alert-<?= e($message['type']) ?>" role="alert"><?= e($message['texte']) ?></div>
     <?php } ?>
     <?php if ($equipement) { ?>
       <div class="card mb-3">
