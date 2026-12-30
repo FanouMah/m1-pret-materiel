@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU002439 |
 | **Nom et prénom** | MAHAFALIARIMBOLA Fanomezantsoa |
 | **Date** | 23/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h40 |
 | **Dépôt public** | [https://github.com/FanouMah/m1-pret-materiel](https://github.com/FanouMah/m1-pret-materiel) |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | maj journal |
 | **Système et version de PHP** | `8.3.38` |
 
 ---
@@ -42,7 +42,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | ≈2h | 3 | fonctions helpers; fonctions actions; reorganisation des pages |  |  |
 | 20min | 4 | testes des url du cdc avec curl |  |  |
 | 10min | 5 | test de recuperation des resources depuis le navigateur |  |  |
-|  | 6 |  |  |  |
+| 30min | 6 | message pour retour de pret et pret |  |  |
 
 ### Questions posées par le TP
 
@@ -118,6 +118,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : doccumentation sur `preg_match`, `intval` et les code d'erreur 405 et 404
 - **Apprentissage (une phrase, avec vos mots)** : utilité de `preg_match` et `intval`
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 6, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : message de retour gerer avec arguement `retour`. valeur `erreur` si il y a eu un erreur, sinon `ok`
+- **Prompt envoyé** : « on va remplacer la gestion des message de retour de l'enregistrement des pret par des session php qui sera initier dans action_retour puis lu dans action_enregistrer. les messages d'erreur RuntimeException doivent aussi etre remonter »
+- **Réponse retenue (résumé)** : `?retour=ok|erreur` remplacé par un message en session (`$_SESSION['message_retour']`, avec `type` et `texte`).
+  - action_retour : `session_start()`, message de succès après le `commit` ; `catch (RuntimeException $e)` remonte `$e->getMessage()` (ex. « Le prêt 3 a déjà été rendu. ») ; `catch (Exception $e)` garde un message générique pour les erreurs techniques. Prêt inconnu : page 404 avec le message "Le prêt {id} n'existe pas."
+  - action_detail : `session_start()`, lecture du message puis `unset` (affiché une seule fois), transmis au gabarit à la place de `$_GET['retour']`.
+  - page detail : une seule alerte `alert-<type>` avec le texte échappé.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : verification du code et teste d'un retour
+- **Apprentissage (une phrase, avec vos mots)** : utilisation de session pour transmetre sans passer par get ou post
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -135,9 +148,15 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
+- **Défi choisi** (A, B, C ou D) :  B
 - **Démarche suivie** :  
+    - ajout de `session_start()` et des `$_SESSION['message_retour']` avec leur type et texte dans action_enregistrer et action_retour
+    - recuperation de `$_SESSION['message_retour']` dans action_detail pour on le met en variable `$message` et on l'efface
+    - puis `$message` et envoyer en tant que donnée dans la vue
+    - le message est alors afficher dans la page si elle existe
 - **Résultat** (captures dans `journal/seance-03/captures/`) :  
+    - journal\seance-03\captures\pret-enregistree.png
+    - journal\seance-03\captures\retour-enregistree.png
 - **Limites constatées** :
 
 ---
@@ -145,14 +164,19 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
+> le point d'entrer unique est le fichier unique accessible pas le navigateur. Il résout le problème d'exposer toutes les fichiers php existant.
 
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
+> car elle est indiquer comme racine avec le parapetre `-t` de php
 
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
+> il contient le chemin apres `http://localhost:8000`. pour isoler le chemin, on utilise `PHP_URL_PATH` de la fonction `parse_url`
 
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
+> `404`: erreur not found; `405` : erreur method not allowed 
 
 **5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
+> `ob_start()` et `ob_get_clean()` a pour role de mettre en memoire les contenu html pour pourvoir les afficher dans layout via `$contenu`.
 
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
@@ -160,10 +184,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :  notion d'entrer unique, regex
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) : 40% 
 - **Trois limites de mon code actuel (pour la séance 4\)** : 1\. 2\. 3\.  
 - **Question à poser en début de séance 4** :
 
@@ -171,20 +195,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public  
-- [ ] Captures dans `journal/seance-03/captures/`  
-- [ ] Sources placées dans `seance-03/`, commits poussés  
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application  
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-03/` du dépôt public  
+- [x] Captures dans `journal/seance-03/captures/`  
+- [x] Sources placées dans `seance-03/`, commits poussés  
+- [x] Tag `seance-03` créé et poussé

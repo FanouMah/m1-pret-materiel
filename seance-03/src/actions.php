@@ -36,6 +36,11 @@ function action_liste(): void
 
 function action_detail(int $id): void
 {
+    // Message laissé en session par action_retour : lu une seule fois, puis effacé
+    session_start();
+    $message = $_SESSION['message_retour'] ?? null;
+    unset($_SESSION['message_retour']);
+
     $erreur_technique = null;
     $prets = [];
 
@@ -61,7 +66,7 @@ function action_detail(int $id): void
     $donnees = [
         'equipement'       => $equipement,
         'prets'            => $prets,
-        'retour'           => $_GET['retour'] ?? '',
+        'message'          => $message,
         'erreur_technique' => $erreur_technique,
     ];
 
@@ -130,12 +135,6 @@ function action_enregistrer(): void
 
     if ($equipement_id === '') {
         $errors[] = "L'équipement est requis.";
-    } else {
-        $stmt = $pdo->prepare("SELECT 1 FROM equipements WHERE id = ? AND etat = 'Disponible'");
-        $stmt->execute([$equipement_id]);
-        if (!$stmt->fetchColumn()) {
-            $errors[] = "L'équipement sélectionné n'est pas disponible.";
-        }
     }
 
     if ($date_sortie === '') {
@@ -151,6 +150,8 @@ function action_enregistrer(): void
     } elseif (date_valide($date_sortie) && $date_retour < $date_sortie) {
         $errors[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
     }
+
+    session_start();
 
     if (empty($errors)) {
         try {
@@ -169,7 +170,13 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
+            $_SESSION['message_retour'] = ['type' => 'success', 'texte' => 'Le prêt a bien été enregistré.'];
             rediriger('/equipements/' . $equipement_id);
+        } catch (RuntimeException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $errors[] = $e->getMessage();
         } catch (Exception $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
@@ -200,9 +207,10 @@ function action_retour(int $id): void
 {
     date_default_timezone_set('Indian/Antananarivo');
 
+    session_start();
+
     $pdo = connecter();
     $id_equipement = null;
-    $resultat = 'erreur';
 
     try {
         $pdo->beginTransaction();
@@ -231,15 +239,24 @@ function action_retour(int $id): void
         }
 
         $pdo->commit();
-        $resultat = 'ok';
+        $_SESSION['message_retour'] = ['type' => 'success', 'texte' => 'Le retour a bien été enregistré.'];
+    } catch (RuntimeException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        $_SESSION['message_retour'] = ['type' => 'danger', 'texte' => $e->getMessage()];
     } catch (Exception $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
+        $_SESSION['message_retour'] = ['type' => 'danger', 'texte' => "Erreur lors de l'enregistrement du retour."];
     }
 
+    // Prêt inconnu : pas de fiche où afficher le message, on répond 404 avec ce message
     if ($id_equipement === null) {
-        rediriger('/equipements');
+        $texte = $_SESSION['message_retour']['texte'];
+        unset($_SESSION['message_retour']);
+        erreur(404, $texte);
     }
-    rediriger('/equipements/' . $id_equipement . '?retour=' . $resultat);
+    rediriger('/equipements/' . $id_equipement);
 }
