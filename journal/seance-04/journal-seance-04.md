@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 30min | 1 | competion de Database.php; creations de fonctions de Equipement.php |  |  |
-|  | 2 |  |  |  |
+| 20min | 2 | completion de spl_autoload_register et index; test avec essai.php; maj init.php |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : la fonction est appeler pour les classe qu'on a creer. Si le nom de fichier et de la classe de correspond pas, on a un erreur Class not found.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
