@@ -76,6 +76,50 @@ function action_enregistrer() {
     echo "action_enregistrer\n";
 }
 
-function action_retour(int $id) {
-    echo "action_retour($id)\n";
+function action_retour(int $id): void
+{
+    date_default_timezone_set('Indian/Antananarivo');
+
+    $pdo = connecter();
+    $id_equipement = null;
+    $resultat = 'erreur';
+
+    try {
+        $pdo->beginTransaction();
+
+        $stmt = $pdo->prepare('SELECT equipement_id, date_retour_effective FROM prets WHERE id = ?');
+        $stmt->execute([$id]);
+        $pret = $stmt->fetch();
+        if ($pret === false) {
+            throw new RuntimeException("Le prêt $id n'existe pas.");
+        }
+        $id_equipement = $pret['equipement_id'];
+        if ($pret['date_retour_effective'] !== null) {
+            throw new RuntimeException("Le prêt $id a déjà été rendu.");
+        }
+
+        $stmt = $pdo->prepare('UPDATE prets SET date_retour_effective = ? WHERE id = ? AND date_retour_effective IS NULL');
+        $stmt->execute([date('Y-m-d'), $id]);
+        if ($stmt->rowCount() !== 1) {
+            throw new RuntimeException("Le retour du prêt $id n'a pas pu être enregistré.");
+        }
+
+        $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ? AND etat = 'Prêté'");
+        $stmt->execute([$id_equipement]);
+        if ($stmt->rowCount() !== 1) {
+            throw new RuntimeException("L'équipement $id_equipement n'était pas à l'état « Prêté ».");
+        }
+
+        $pdo->commit();
+        $resultat = 'ok';
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+    }
+
+    if ($id_equipement === null) {
+        rediriger('/equipements');
+    }
+    rediriger('/equipements/' . $id_equipement . '?retour=' . $resultat);
 }
