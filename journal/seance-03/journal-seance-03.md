@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 22H24 - 23H37 | 2 | ajout des tables de routes; fonction de routage; fonction actions; test dans index |  |  |
 | ≈2h | 3 | fonctions helpers; fonctions actions; reorganisation des pages |  |  |
 | 20min | 4 | testes des url du cdc avec curl |  |  |
-|  | 5 |  |  |  |
+| 10min | 5 | test de recuperation des resources depuis le navigateur |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -56,11 +56,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse : index.php est le seul fichier php accessible depuis le navigateur. chaque ancienne page contient maintenant seulement les contenu du <main>. 
+> Réponse : index.php est le seul fichier php accessible depuis le navigateur. chaque ancienne page contient maintenant seulement les contenu du `<main>`. 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : pour les fichiers de configuration et autres, on les met dans le dossier `/src`
 
 ---
 
@@ -83,9 +83,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 ## 4\. Expérience de la partie 5 : exposer la base
 
 - **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
+    - adresse testée : http://localhost:8000/pret.sqlite
+    - resultat : le fichier `pret.sqlite` a été télécharger 
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : Not Found car les fichiers ne sont pas dans public
+- **Explication du risque** : ne pas inclure des fichier sensible dans le dossier public pour qu'elles ne soit pas visible depuis le navigateur
+- **Règle d'architecture retenue** : 
+    - `public` : fichier visible par le navigateur
+    - `src` : fichier de configuration etc.
+    - `template` : gabarit des pages
 
 ---
 
