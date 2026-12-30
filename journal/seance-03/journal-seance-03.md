@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 20H46 - 20h57; 21h40 - 21h56  | 1 | <ul> <li>`/` ou `/equipements` : URI et chemin `/` ou `/equipements` </li> <li>`/equipements/3?q=cam` : URI affiche `/equipements/3?q=cam`; chemin affiche `/equipements/3`; Requête affiche `q=cam`</li> <li>`/n-importe-quoi.` : erreur `The requested resource /equipements/n-importe-quoi. was not found on this server.`</li> </ul> |  |  |
 | 22H24 - 23H37 | 2 | ajout des tables de routes; fonction de routage; fonction actions; test dans index |  |  |
-|  | 3 |  |  |  |
+| ≈2h | 3 | fonctions helpers; fonctions actions; reorganisation des pages |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -56,7 +56,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : index.php est le seul fichier php accessible depuis le navigateur. chaque ancienne page contient maintenant seulement les contenu du <main>. 
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
