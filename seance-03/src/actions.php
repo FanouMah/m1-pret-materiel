@@ -135,12 +135,6 @@ function action_enregistrer(): void
 
     if ($equipement_id === '') {
         $errors[] = "L'équipement est requis.";
-    } else {
-        $stmt = $pdo->prepare("SELECT 1 FROM equipements WHERE id = ? AND etat = 'Disponible'");
-        $stmt->execute([$equipement_id]);
-        if (!$stmt->fetchColumn()) {
-            $errors[] = "L'équipement sélectionné n'est pas disponible.";
-        }
     }
 
     if ($date_sortie === '') {
@@ -156,6 +150,8 @@ function action_enregistrer(): void
     } elseif (date_valide($date_sortie) && $date_retour < $date_sortie) {
         $errors[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
     }
+
+    session_start();
 
     if (empty($errors)) {
         try {
@@ -174,7 +170,13 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
+            $_SESSION['message_retour'] = ['type' => 'success', 'texte' => 'Le prêt a bien été enregistré.'];
             rediriger('/equipements/' . $equipement_id);
+        } catch (RuntimeException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $errors[] = $e->getMessage();
         } catch (Exception $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
