@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 20H46 - 20h57; 21h40 - 21h56  | 1 | <ul> <li>`/` ou `/equipements` : URI et chemin `/` ou `/equipements` </li> <li>`/equipements/3?q=cam` : URI affiche `/equipements/3?q=cam`; chemin affiche `/equipements/3`; Requête affiche `q=cam`</li> <li>`/n-importe-quoi.` : erreur `The requested resource /equipements/n-importe-quoi. was not found on this server.`</li> </ul> |  |  |
 | 22H24 - 23H37 | 2 | ajout des tables de routes; fonction de routage; fonction actions; test dans index |  |  |
 | ≈2h | 3 | fonctions helpers; fonctions actions; reorganisation des pages |  |  |
-|  | 4 |  |  |  |
+| 20min | 4 | testes des url du cdc avec curl |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -68,15 +68,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /` | HTTP/1.1 200 OK; code html de la page d'acceuil | oui |
+| `GET /equipements/` | HTTP/1.1 200 OK; code html de la page des equipements | oui |
+| `GET /equipements/3?q=x` | HTTP/1.1 200 OK; code html de la page des equipements avec liste vide | oui |
+| `GET /equipements/999` | HTTP/1.1 404 Not Found; html de la page d'erreur 404 avec message "Équipement introuvable."| oui |
+| `GET /equipements/abc` | HTTP/1.1 404 Not Found; html de la page d'erreur 404 avec message "Page introuvable." | oui |
+| `POST /equipements` | HTTP/1.1 405 Method Not Allowed; html de la page d'erreur 405 avec message "Méthode non autorisée pour cette adresse." | oui |
+| `GET /prets/3/retour` | HTTP/1.1 405 Method Not Allowed; html de la page d'erreur 405 avec message "Méthode non autorisée pour cette adresse." | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | HTTP/1.1 302 Found; Location: /equipements/2?retour=erreur | oui |
+| `GET /index.php` | HTTP/1.1 404 Not Found; html de la page d'erreur 404 avec message "Page introuvable." car /index.php ne figure pas dans routes.php  | oui |
 
 ---
 
