@@ -1,16 +1,22 @@
 <?php
-require_once __DIR__ . '/config.php';
+namespace App\Core;
 
-function connecter(): PDO
+use PDO;
+
+class Database
 {
-    static $pdo = null;
+    private static ?PDO $pdo = null;
 
-    if ($pdo === null) {
-        $pdo = new PDO('sqlite:' . DB_FILE);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $pdo->exec('PRAGMA foreign_keys = ON');
+    public static function connexion(): PDO
+    {
+        if (self::$pdo === null) {
+            self::$pdo = new PDO('sqlite:' . DB_FILE);
+            self::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            self::$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+            self::$pdo->exec('PRAGMA foreign_keys = ON');
+        }
+
+        return self::$pdo;
     }
-
-    return $pdo;
 }
+
